@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qur'an Kids - Belajar Al-Qur'an Seru untuk Anak</title>
+    <link rel="icon" type="image/png" href="https://bucket.deepsite.design/logo.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm shadow-lg rounded-b-3xl px-4 py-3">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center mascot">
+                    <span class="text-white font-bold text-xl">⭐</span>
+                </div>
+                <h1 class="text-xl font-bold text-purple-600">Qur'an Kids</h1>
+            </div>
+            <button id="parentBtn" class="bg-pink-400 text-white px-4 py-2 rounded-full text-sm hover:bg-pink-500 transition">
+                Orang Tua
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+
+        <!-- Home Section -->
+        <div id="homeSection" class="text-center">
+            <h2 class="text-3xl font-bold text-purple-600 mb-4">Assalamu'alaikum! 👋</h2>
+            <p class="text-gray-600 mb-8">Yuk, belajar Al-Qur'an dengan cara yang seru!</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="card-hover bg-white rounded-2xl p-6 shadow-lg cursor-pointer" onclick="showSection('hijaiyah')">
+                    <div class="text-4xl mb-2">📚</div>
+                    <h3 class="font-bold text-purple-600">Huruf Hijaiyah</h3>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl p-6 shadow-lg cursor-pointer" onclick="showSection('games')">
+                    <div class="text-4xl mb-2">🎮</div>
+                    <h3 class="font-bold text-purple-600">Mini Games</h3>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl p-6 shadow-lg cursor-pointer" onclick="showSection('quiz')">
+                    <div class="text-4xl mb-2">🎯</div>
+                    <h3 class="font-bold text-purple-600">Kuis Seru</h3>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl p-6 shadow-lg cursor-pointer" onclick="showSection('tajwid')">
+                    <div class="text-4xl mb-2">🌟</div>
+                    <h3 class="font-bold text-purple-600">Tajwid Dasar</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hijaiyah Section -->
+        <div id="hijaiyahSection" class="hidden">
+            <button onclick="showSection('home')" class="mb-4 text-purple-600 flex items-center">← Kembali</button>
+            <h2 class="text-2xl font-bold text-purple-600 mb-6 text-center">Belajar Huruf Hijaiyah</h2>
+
+            <div class="grid grid-cols-3 md:grid-cols-5 gap-4">
+                <div class="letter-card bg-white rounded-xl p-4 text-center shadow-lg" onclick="playSound('ا')">
+                    <div class="text-3xl font-bold text-purple-600">ا</div>
+                    <div class="text-sm text-gray-600">Alif</div>
+                </div>
+                <div class="letter-card bg-white rounded-xl p-4 text-center shadow-lg" onclick="playSound('ب')">
+                    <div class="text-3xl font-bold text-purple-600">ب</div>
+                    <div class="text-sm text-gray-600">Ba</div>
+                </div>
+                <div class="letter-card bg-white rounded-xl p-4 text-center shadow-lg" onclick="playSound('ت')">
+                    <div class="text-3xl font-bold text-purple-600">ت</div>
+                    <div class="text-sm text-gray-600">Ta</div>
+                </div>
+                <div class="letter-card bg-white rounded-xl p-4 text-center shadow-lg" onclick="playSound('ث')">
+                    <div class="text-3xl font-bold text-purple-600">ث</div>
+                    <div class="text-sm text-gray-600">Tsa</div>
+                </div>
+                <div class="letter-card bg-white rounded-xl p-4 text-center shadow-lg" onclick="playSound('ج')">
+                    <div class="text-3xl font-bold text-purple-600">ج</div>
+                    <div class="text-sm text-gray-600">Jim</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Games Section -->
+        <div id="gamesSection" class="hidden">
+            <button onclick="showSection('home')" class="mb-4 text-purple-600 flex items-center">← Kembali</button>
+            <h2 class="text-2xl font-bold text-purple-600 mb-6 text-center">Mini Games Seru</h2>
+
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="font-bold text-purple-600 mb-4">Game 1: Cocokkan Huruf dengan Suara</h3>
+                    <p class="mb-4 text-center">Dengarkan suara, lalu pilih huruf yang benar!</p>
+                    <div class="text-center">
+                        <button onclick="playRandomSound()" class="game-button bg-purple-400 text-white px-6 py-3 rounded-full">🔊 Dengarkan</button>
+                        <div id="letterOptions" class="grid grid-cols-3 gap-4 mt-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quizSection" class="hidden">
+            <button onclick="showSection('home')" class="mb-4 text-purple-600 flex items-center">← Kembali</button>
+            <h2 class="text-2xl font-bold text-purple-600 mb-6 text-center">Kuis Interaktif</h2>
+
+            <div id="quizContent" class="bg-white rounded-2xl p-6 shadow-lg">
+                <div id="question" class="text-center">
+                    <p class="mb-4">Huruf apakah ini?</p>
+                    <div class="text-6xl mb-4">ب</div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="checkAnswer('ب')" class="game-button bg-purple-200 p-4 rounded-lg">Ba</button>
+                        <button onclick="checkAnswer('ت')" class="game-button bg-purple-200 p-4 rounded-lg">Ta</button>
+                        <button onclick="checkAnswer('ث')" class="game-button bg-purple-200 p-4 rounded-lg">Tsa</button>
+                        <button onclick="checkAnswer('ن')" class="game-button bg-purple-200 p-4 rounded-lg">Nun</button>
+                    </div>
+                </div>
+
+                <div id="score" class="text-center mt-4 hidden">
+                    <p class="text-2xl font-bold text-green-600">🎉 Hebat! Skor: <span id="scoreValue">0</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tajwid Section -->
+        <div id="tajwidSection" class="hidden">
+            <button onclick="showSection('home')" class="mb-4 text-purple-600 flex items-center">← Kembali</button>
+            <h2 class="text-2xl font-bold text-purple-600 mb-6 text-center">Tajwid Dasar</h2>
+
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="font-bold text-purple-600 mb-2">Mad (مَدّ)</h3>
+                    <p class="text-gray-600 mb-2">Memanjangkan suara huruf</p>
+                    <div class="bg-yellow-100 p-4 rounded-lg text-center">
+                        <p class="text-2xl">قَالَ</p>
+                        <button onclick="playSound('mad')" class="mt-2 bg-yellow-400 px-4 py-2 rounded-full text-sm">🔊 Dengar</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="font-bold text-purple-600 mb-2">Qalqalah (قَلْقَلَة)</h3>
+                    <p class="text-gray-600 mb-2">Getaran suara</p>
+                    <div class="bg-blue-100 p-4 rounded-lg text-center">
+                        <p class="text-2xl">قُلْ</p>
+                        <button onclick="playSound('qalqalah')" class="mt-2 bg-blue-400 px-4 py-2 rounded-full text-sm">🔊 Dengar</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="font-bold text-purple-600 mb-2">Ikhfa (إِخْفَاء)</h3>
+                    <p class="text-gray-600 mb-2">Menyamarkan suara</p>
+                    <div class="bg-green-100 p-4 rounded-lg text-center">
+                        <p class="text-2xl">مِنْ قَبْلُ</p>
+                        <button onclick="playSound('ikhfa')" class="mt-2 bg-green-400 px-4 py-2 rounded-full text-sm">🔊 Dengar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parent Section -->
+        <div id="parentSection" class="hidden">
+            <button onclick="showSection('home')" class="mb-4 text-purple-600 flex items-center">← Kembali</button>
+            <h2 class="text-2xl font-bold text-purple-600 mb-6 text-center">Ruang Orang Tua</h2>
+
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="font-bold text-purple-600 mb-2">📊 Progres Anak</h3>
+                    <p>Huruf yang sudah dipelajari: 5/28</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div class="bg-purple-500 h-2 rounded-full" style="width: 18%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="font-bold text-purple-600 mb-2">💡 Tips Belajar</h3>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Ajak anak belajar 15 menit setiap hari</li>
+                        <li>• Gunakan suara yang lembut dan penuh kasih sayang</li>
+                        <li>• Beri pujian setelah setiap pencapaian</li>
+                        <li>• Buat suasana belajar yang menyenangkan</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

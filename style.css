@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap');
+
+body {
+    font-family: 'Comic Neue', cursive;
+    background: linear-gradient(135deg, #ffeef8 0%, #e8f4fd 100%);
+    min-height: 100vh;
+}
+
+.mascot {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+.card-hover {
+    transition: transform 0.3s ease;
+}
+.card-hover:hover {
+    transform: scale(1.05);
+}
+
+.game-button {
+    transition: all 0.3s ease;
+}
+.game-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.letter-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.letter-card:hover {
+    background-color: #f3e5f5;
+    transform: scale(1.1);
+}
+
+.drag-item {
+    cursor: grab;
+    transition: all 0.3s ease;
+}
+.drag-item:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+.drop-zone {
+    border: 2px dashed #ccc;
+    transition: all 0.3s ease;
+}
+.drop-zone.drag-over {
+    border-color: #8b5cf6;
+    background-color: #f3e5f5;
+}
